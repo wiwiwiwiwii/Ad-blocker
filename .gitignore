@@ -1,0 +1,19 @@
+# Local environment and Stash MCP secrets (never commit)
+.env
+.env.local
+.env.*.local
+
+# Generated audit reports (keep directory placeholder)
+reports/*
+!reports/.gitkeep
+
+# Python and editor artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.DS_Store
+Thumbs.db

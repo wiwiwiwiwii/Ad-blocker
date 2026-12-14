@@ -1,36 +1,48 @@
-# Ad-blocker
+# Stash AdBlock
 
-个人使用的 Stash（iOS / iPadOS）去广告补充覆写。
+Current stack:
 
-本仓库只维护 `Extra-AdBlock.stoverride`：针对常用 App、且未被 Shiina 模块充分覆盖的广告与营销接口做补充。目标是在 MITM 范围尽量小、不影响登录 / 支付 / 订票 / 导航等核心功能的前提下，去掉开屏、弹窗、广告卡片和营销推荐。
+1. Shiina AdBlock Lite
+2. Shiina Startup Ads
+3. Extra AdBlock
 
-## 推荐组合
+## 一键安装
 
-三个覆写配合使用，缺一不可，也不要再叠加其他大型通用去广告覆写：
+在已安装 Stash 的 iPhone / iPad 上直接点击下方链接添加（三项按顺序启用即可）：
 
-| 层 | 覆写 | 一键安装 |
-| --- | --- | --- |
-| 基础 | Shiina AdBlock Lite | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/ShiinaWong/stash-configs/main/overrides/shiina-adblock-lite.stoverride) |
-| 开屏补充 | Shiina Startup Ads | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/ShiinaWong/stash-configs/main/overrides/modules/startup-ads.stoverride) |
-| 个人补充 | Extra AdBlock（本仓库） | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/wiwiwiwiwii/Ad-blocker/main/Extra-AdBlock.stoverride) |
+| 层级 | 名称 | Stash 一键安装 | Raw 订阅地址 |
+| --- | --- | --- | --- |
+| 1. 公共底座 | Shiina AdBlock Lite | [一键安装](https://link.stash.ws/install-override/raw.githubusercontent.com/ShiinaWong/stash-configs/main/overrides/shiina-adblock-lite.stoverride) | [Raw](https://raw.githubusercontent.com/ShiinaWong/stash-configs/main/overrides/shiina-adblock-lite.stoverride) |
+| 2. 开屏补充 | Shiina Startup Ads | [一键安装](https://link.stash.ws/install-override/raw.githubusercontent.com/ShiinaWong/stash-configs/main/overrides/modules/startup-ads.stoverride) | [Raw](https://raw.githubusercontent.com/ShiinaWong/stash-configs/main/overrides/modules/startup-ads.stoverride) |
+| 3. 个人补充 | Extra AdBlock | [一键安装](https://link.stash.ws/install-override/raw.githubusercontent.com/wiwiwiwiwii/Ad-blocker/main/Extra-AdBlock.stoverride) | [Raw](https://raw.githubusercontent.com/wiwiwiwiwii/Ad-blocker/main/Extra-AdBlock.stoverride) |
 
-Extra AdBlock Raw 地址：
+Extra AdBlock 一键安装 URL：
 
-```text
+https://link.stash.ws/install-override/raw.githubusercontent.com/wiwiwiwiwii/Ad-blocker/main/Extra-AdBlock.stoverride
+
+Extra AdBlock 稳定 Raw URL：
+
 https://raw.githubusercontent.com/wiwiwiwiwii/Ad-blocker/main/Extra-AdBlock.stoverride
-```
 
-使用前需在 Stash 中启用 MITM 并信任 CA 证书。覆写内容更新后，在 Stash 里刷新已安装的覆写即可，不要重复安装，也无需重装证书。
+## 安装与升级说明
 
-## 不建议同时启用
+- **首次设备只需要安装一次**：上述链接指向本仓库 `main` 分支的永久固定地址，`Extra-AdBlock.stoverride` 文件名永不随版本变化。
+- **后续升级不要重新添加一个新的覆写**：规则更新推送到 GitHub 后，保持现有远程覆写不变，在 Stash 中使用「更新远程资源」即可同步最新版本，无需手动导出或导入文件。
+- **无需重装证书**：首次使用需在 Stash 中开启 MITM 并信任 CA 证书；后续更新 Extra 覆写不需要重新安装或重新信任 CA 证书。
+- **故障隔离**：如果某个 App 出现页面空白、无法加载或交互异常，先在 Stash 中**单独关闭 Extra AdBlock** 验证；问题消失即可确认属于本仓库规则，保持两个 Shiina 覆写不动。
 
-以下覆写与上述组合重复，同时启用会重复处理请求、扩大 MITM 范围：
+## 不要同时启用
 
-- Blackmatrix7 `AdvertisingLite` / `AllInOne` / 旧版「开屏去广告」
-- 已启用 Shiina Lite 时的独立 Shiina 淘宝、京东模块
-- 独立的中国移动去广告模块（Extra 已包含）
+以下覆写与当前三层组合重复，或会扩大不必要的 MITM 范围，请保持关闭或移除：
+
+- Blackmatrix7 `AdvertisingLite`、`AllInOne`、旧版开屏去广告
+- 已启用 Shiina AdBlock Lite 时的独立淘宝 / 京东覆写
+- 独立中国移动覆写（已由 Extra 覆盖）
+- Shiina Core DNS（除非后续明确决定启用）
 
 ## Extra AdBlock 覆盖范围
+
+本仓库仅维护单个发布文件 `Extra-AdBlock.stoverride`，作为 Shiina 底座之外针对个人常用 App 的窄范围补充：
 
 | 类别 | App |
 | --- | --- |
@@ -40,14 +52,8 @@ https://raw.githubusercontent.com/wiwiwiwiwii/Ad-blocker/main/Extra-AdBlock.stov
 | 社交 / 漫画 | 微博、哔哩哔哩漫画 |
 | 音乐 / 阅读 / 工具 | 喜马拉雅、网易云音乐、QQ 音乐、掌阅、网易邮箱大师、百度网盘、米家、Fitdays |
 | 求职 / 购物 | 猎聘、山姆会员商店 |
-| Shiina Lite 已覆盖 App 的补充 | 京东、拼多多、闲鱼、小红书（仅搜索营销、推荐营销等 Shiina Lite 未处理的接口） |
+| Shiina Lite 补充 | 京东、拼多多、闲鱼、小红书（仅搜索热词、推荐营销等低风险补充接口） |
 
-Extra 不做 VIP / 会员伪造、付费功能解锁、支付或订单修改、登录绕过、关闭证书校验等操作；银行、支付、券商、政务、医疗类 App 默认不做 MITM。
+## 维护说明
 
-## 出现问题时
-
-如果某个 App 功能异常，先单独关闭 Extra AdBlock 复现：问题消失则属于本仓库规则，保留 Shiina 两个模块不动即可排查。
-
-## 维护
-
-规则准入标准、上游来源、部署前检查清单见 [AGENTS.md](AGENTS.md)。
+本项目的工程规范、上游优先级、验证脚本与发布流程见 [AGENTS.md](AGENTS.md)。

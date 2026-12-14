@@ -1,0 +1,37 @@
+# Deployed Stash override stack for iOS / iPadOS.
+#
+# IMPORTANT:
+# Never change the filename `Extra-AdBlock.stoverride` when releasing a new version.
+# Record the version only inside the file so the Stash subscription URL stays permanently stable.
+
+url_stability_policy:
+  extra_override_filename: Extra-AdBlock.stoverride
+  filename_immutable: true
+  version_location: inside_file_only
+  note: >
+    Never rename Extra-AdBlock.stoverride for version releases. Stash clients update
+    in place via "Update Remote Resources" against the permanent main branch URL.
+
+enabled_remote_overrides:
+  - name: Shiina AdBlock Lite
+    role: base
+    raw_url: https://raw.githubusercontent.com/ShiinaWong/stash-configs/main/overrides/shiina-adblock-lite.stoverride
+    install_url: https://link.stash.ws/install-override/raw.githubusercontent.com/ShiinaWong/stash-configs/main/overrides/shiina-adblock-lite.stoverride
+
+  - name: Shiina Startup Ads
+    role: startup_supplement
+    raw_url: https://raw.githubusercontent.com/ShiinaWong/stash-configs/main/overrides/modules/startup-ads.stoverride
+    install_url: https://link.stash.ws/install-override/raw.githubusercontent.com/ShiinaWong/stash-configs/main/overrides/modules/startup-ads.stoverride
+
+  - name: Extra AdBlock
+    role: user_specific_supplement
+    raw_url: https://raw.githubusercontent.com/wiwiwiwiwii/Ad-blocker/main/Extra-AdBlock.stoverride
+    install_url: https://link.stash.ws/install-override/raw.githubusercontent.com/wiwiwiwiwii/Ad-blocker/main/Extra-AdBlock.stoverride
+
+disabled_or_deprecated:
+  - Blackmatrix7 AdvertisingLite
+  - Blackmatrix7 AllInOne
+  - Blackmatrix7 legacy startup override
+  - standalone Taobao override duplicated by Shiina Lite
+  - standalone JD override duplicated by Shiina Lite
+  - Shiina Core DNS unless explicitly enabled later
