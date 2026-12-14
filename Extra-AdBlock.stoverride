@@ -3,10 +3,10 @@
 #!homepage=https://github.com/wiwiwiwiwii/Ad-blocker
 
 name: "🧩 Extra AdBlock"
-desc: "[v1.0.0] 高频 App 去广告 + Kelee 低副作用增强"
+desc: "[v1.0.1] 高频 App 去广告 + Kelee 低副作用增强"
 category: "🛡️ AdBlock"
-date: "2026-09-27"
-version: "1.0.0"
+date: "2026-12-14"
+version: "1.0.1"
 
 rules:
   # ==================================================
@@ -175,17 +175,14 @@ http:
     - umerp.umetrip.com.cn
     - bkclient.umetrip.com
     - bkclient.umetrip.com.cn
+    - sns.umetrip.com
+    - activity.umetrip.com
 
     # ==================================================
     # 铁路12306
     # ==================================================
     - ad.12306.cn
     - mobile.12306.cn
-
-    # ==================================================
-    # 交管12123
-    # ==================================================
-    - gab.122.gov.cn
 
     # ==================================================
     # 美团
@@ -414,12 +411,6 @@ http:
 
 
     # ==================================================
-    # 交管12123
-    # ==================================================
-    - ^https?:\/\/gab\.122\.gov\.cn\/eapp\/m\/sysquery\/adver - reject
-
-
-    # ==================================================
     # 美团
     # ==================================================
     - ^https?:\/\/img\.meituan\.net\/(?:adunion|display|midas)\/.+\.(?:gif|jpg)\.webp$ - reject-img
@@ -603,7 +594,7 @@ http:
     # ==================================================
     # 华住会
     # ==================================================
-    - ^https?:\/\/appapi\.huazhu\.com:\d+\/client\/app\/getAppStartPage\/ - reject
+    - ^https?:\/\/appapi\.huazhu\.com(?::\d+)?\/client\/app\/getAppStartPage\/ - reject
     - ^https?:\/\/hweb-manager\.huazhu\.com\/start\/getAppStartPage - reject
     - ^https?:\/\/hweb-manager\.huazhu\.com\/notice\/getAppPopupNotifyAlert - reject-dict
     - ^https?:\/\/hweb-manager\.huazhu\.com\/hotels\/ad\/ - reject-dict
@@ -701,7 +692,7 @@ http:
     # 航旅纵横
     # R-Store：按广告 rpid 精确过滤
     # ==================================================
-    - match: ^https?:\/\/(?:bkclient|umerp|home)\.umetrip\.com(?:\.cn)?\/gateway\/api\/umetrip\/native
+    - match: ^https?:\/\/(?:(?:bkclient|umerp|home)\.umetrip\.com(?:\.cn)?|(?:sns|activity)\.umetrip\.com)\/gateway\/api\/umetrip\/native
       name: Umetrip.AdBlock
       type: response
       require-body: false

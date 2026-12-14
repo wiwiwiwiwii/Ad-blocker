@@ -88,7 +88,7 @@ Previously rejected patterns (do not re-introduce):
 ## Intended App Coverage
 
 - **Finance / News**: Jin10, Eastmoney, Tonghuashun, Xueqiu, CLS, WallstreetCN, Jiemian, Tiantian Fund
-- **Travel / Transport**: Umetrip, Railway 12306, Traffic Management 12123, Meituan, Dianping, Amap, Didi, China Southern, China Eastern, Huazhu, Hilton China, Atour
+- **Travel / Transport**: Umetrip, Railway 12306, Meituan, Dianping, Amap, Didi, China Southern, China Eastern, Huazhu, Hilton China, Atour
 - **Carriers**: China Mobile, China Unicom
 - **Social / Comics**: Weibo, Bilibili Comics
 - **Music / Reading / Utilities**: Ximalaya, NetEase Cloud Music, QQ Music, iReader, Mail Master, Baidu Netdisk, Fitdays, Mi Home
